@@ -1,0 +1,57 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "frontend: start",
+            "type": "npm",
+            "script": "start",
+            "path": "src/frontend",
+            "isBackground": true,
+            "problemMatcher": {
+                "owner": "typescript",
+                "pattern": "$tsc",
+                "background": {
+                    "activeOnStart": true,
+                    "beginsPattern": {
+                        "regexp": "Changes detected"
+                    },
+                    "endsPattern": {
+                        "regexp": "bundle generation (complete|failed)"
+                    }
+                }
+            }
+        },
+        {
+            "label": "frontend: build",
+            "type": "npm",
+            "script": "build",
+            "path": "src/frontend",
+            "problemMatcher": "$tsc"
+        },
+        {
+            "label": "backend: build",
+            "command": "dotnet",
+            "type": "process",
+            "args": [
+                "build",
+                "${workspaceFolder}/src/backend/backend.csproj",
+                "/property:GenerateFullPaths=true",
+                "/consoleloggerparameters:NoSummary"
+            ],
+            "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "backend: watch",
+            "command": "dotnet",
+            "type": "process",
+            "args": [
+                "watch",
+                "run",
+                "--project",
+                "${workspaceFolder}/src/backend/backend.csproj"
+            ],
+            "isBackground": true,
+            "problemMatcher": "$msCompile"
+        }
+    ]
+}

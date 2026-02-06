@@ -1,0 +1,35 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Frontend (Angular)",
+            "type": "chrome",
+            "request": "launch",
+            "preLaunchTask": "frontend: start",
+            "url": "http://localhost:4200/"
+        },
+        {
+            "name": "Backend (.NET)",
+            "type": "coreclr",
+            "request": "launch",
+            "preLaunchTask": "backend: build",
+            "program": "${workspaceFolder}/src/backend/bin/Debug/net8.0/backend.dll",
+            "args": [],
+            "cwd": "${workspaceFolder}/src/backend",
+            "env": {
+                "ASPNETCORE_ENVIRONMENT": "Development"
+            },
+            "console": "integratedTerminal"
+        }
+    ],
+    "compounds": [
+        {
+            "name": "Full Stack",
+            "configurations": [
+                "Backend (.NET)",
+                "Frontend (Angular)"
+            ],
+            "stopAll": true
+        }
+    ]
+}

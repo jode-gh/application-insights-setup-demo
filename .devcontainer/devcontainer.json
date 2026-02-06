@@ -1,0 +1,42 @@
+{
+  "$schema": "https://raw.githubusercontent.com/devcontainers/spec/main/schemas/devContainer.schema.json",
+  "name": "App Insights Demo - .NET & Angular",
+  "image": "mcr.microsoft.com/devcontainers/dotnet:8.0",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "20"
+    },
+    "ghcr.io/devcontainers/features/azure-cli:1": {},
+    "ghcr.io/devcontainers/features/terraform:1": {}
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-dotnettools.csharp",
+        "ms-dotnettools.vscode-dotnet-runtime",
+        "angular.ng-template",
+        "hashicorp.terraform",
+        "ms-azuretools.vscode-azureresourcegroups"
+      ],
+      "settings": {
+        "editor.formatOnSave": true
+      }
+    }
+  },
+  "forwardPorts": [
+    6000,
+    4200
+  ],
+  "portsAttributes": {
+    "6000": {
+      "label": ".NET Backend"
+    },
+    "4200": {
+      "label": "Angular Frontend"
+    }
+  },
+  "containerEnv": {
+    "ASPNETCORE_ENVIRONMENT": "Development"
+  },
+  "postCreateCommand": "npm install -g @angular/cli && cd src/frontend && npm install && cd ../backend && dotnet restore"
+}
